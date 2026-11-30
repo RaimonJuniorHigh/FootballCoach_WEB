@@ -10,3 +10,12 @@ export const positions = {
   'left-wing': { label: 'Linksbuiten', line: 'attack' },
   striker: { label: 'Spits', line: 'attack' },
 }
+
+// The filter chips: one per line, plus "all"
+export const lines = [
+  { id: 'all', label: 'Alle' },
+  { id: 'keeper', label: 'Keeper' },
+  { id: 'defence', label: 'Verdediging' },
+  { id: 'midfield', label: 'Middenveld' },
+  { id: 'attack', label: 'Aanval' },
+]

@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router'
+import { Pencil, Trash2 } from 'lucide-react'
 import Avatar from './Avatar.jsx'
 import { positions } from '../constants/positions.js'
 
@@ -10,7 +11,8 @@ const statusLabels = {
   review: 'Evalueren',
 }
 
-export default function PlayersTable({ players }) {
+// canEdit: show the edit and delete buttons (coaches only; the page decides)
+export default function PlayersTable({ players, canEdit = false, onEdit, onDelete }) {
   const navigate = useNavigate()
 
   return (
@@ -23,6 +25,11 @@ export default function PlayersTable({ players }) {
             <th scope="col" className="px-card py-3 font-semibold">Open punten</th>
             <th scope="col" className="px-card py-3 font-semibold">Aanwezigheid</th>
             <th scope="col" className="px-card py-3 font-semibold">Status</th>
+            {canEdit && (
+              <th scope="col" className="w-0 px-card py-3">
+                <span className="sr-only">Acties</span>
+              </th>
+            )}
           </tr>
         </thead>
         <tbody className="divide-y divide-divider border-t border-divider">
@@ -50,6 +57,34 @@ export default function PlayersTable({ players }) {
               <td className="px-card py-3">
                 <span className="pill bg-line font-medium text-muted">{statusLabels[p.status]}</span>
               </td>
+              {canEdit && (
+                <td className="px-card py-3">
+                  <div className="-mr-2 flex items-center gap-1">
+                    <button
+                      type="button"
+                      aria-label={`${p.name} bewerken`}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        onEdit(p.id)
+                      }}
+                      className="btn-icon"
+                    >
+                      <Pencil size={16} aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`${p.name} verwijderen`}
+                      onClick={(event) => {
+                        event.stopPropagation()
+                        onDelete(p.id)
+                      }}
+                      className="btn-icon hover:text-danger"
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                    </button>
+                  </div>
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

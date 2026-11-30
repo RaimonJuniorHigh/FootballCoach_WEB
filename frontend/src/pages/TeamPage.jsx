@@ -1,15 +1,51 @@
+import { useState } from 'react'
 import PlayersTable from '../components/PlayersTable.jsx'
+import SearchField from '../components/SearchField.jsx'
+import FilterChips from '../components/FilterChips.jsx'
 import { players } from '../data/mockData.js'
+import { positions, lines } from '../constants/positions.js'
+import { matches } from '../lib/search.js'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 export default function TeamPage() {
-  const count = players.length
+  const { user } = useAuth()
+  const isCoach = user.role === 'coach'
+
+  const [query, setQuery] = useState('')
+  const [line, setLine] = useState('all')
+
+  // Apply both filters: the position line and the search text
+  const visible = players.filter(
+    (p) => (line === 'all' || positions[p.position]?.line === line) && matches(p.name, query),
+  )
+
+  const total = players.length
+  const countText =
+    visible.length === total
+      ? `${total} ${total === 1 ? 'speler' : 'spelers'}`
+      : `${visible.length} van ${total} spelers`
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-sm text-muted">
-        {count} {count === 1 ? 'speler' : 'spelers'}
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <FilterChips options={lines} value={line} onChange={setLine} label="Filter op positie" />
+        <SearchField value={query} onChange={setQuery} placeholder="Spelers zoeken" label="Spelers zoeken" />
+      </div>
+
+      <p className="text-sm text-muted" aria-live="polite">
+        {countText}
       </p>
-      <PlayersTable players={players} />
+
+      {visible.length > 0 ? (
+        <PlayersTable
+          players={visible}
+          canEdit={isCoach}
+          onEdit={(id) => console.log('bewerken', id)}
+          onDelete={(id) => console.log('verwijderen', id)}
+        />
+      ) : (
+        <p className="text-muted">Geen spelers gevonden. Probeer een andere zoekterm of positie.</p>
+      )}
     </div>
   )
 }

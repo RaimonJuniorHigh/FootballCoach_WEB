@@ -64,7 +64,7 @@ export default function AppLayout() {
           {active === 'today' && <TodayDateTime />}
         </Header>
 
-        <main className="flex-1 overflow-y-auto px-page pb-page">
+        <main className="flex-1 overflow-y-auto px-page pt-1 pb-page">
           <Outlet />
         </main>
       </div>
