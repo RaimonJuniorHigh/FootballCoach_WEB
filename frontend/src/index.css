@@ -98,6 +98,10 @@
   --color-divider: var(--color-line);   /* lines between rows */
   --color-danger: var(--color-warn);    /* destructive actions, 7:1 on white */
   --color-row-hover: color-mix(in oklab, var(--color-page) 60%, transparent);   /* table row under the mouse: page background at 60% */
+  
+  /* Inputs on light pages */
+  --color-input: var(--color-card);                 /* white field */
+  --color-input-border: #878c83;                    /* 3:1 on the page background (WCAG); "transparent" to hide */
 
   /* Avatar */
   --color-avatar-text: var(--color-body);
@@ -158,6 +162,12 @@
   @apply bg-secondary text-secondary-text hover:bg-secondary-hover;
 }
 
+@utility btn-icon {
+  @apply inline-flex items-center justify-center rounded-full p-2 text-muted transition-colors
+    hover:bg-secondary
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
+}
+
 @utility btn-accent {
   @apply bg-accent text-accent-text hover:bg-accent-hover;
 }
@@ -190,4 +200,15 @@
   [role="button"]:not(:disabled) {
     cursor: pointer;
   }
+}
+
+@utility input-field {
+  @apply h-control w-full rounded-full border border-input-border bg-input px-5 transition-colors
+    placeholder:text-muted
+    focus-visible:border-focus focus-visible:outline-1 focus-visible:-outline-offset-2 focus-visible:outline-focus;
+}
+
+@utility chip {
+  @apply inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus;
 }
