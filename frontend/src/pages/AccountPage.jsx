@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import { ChevronRight, LogOut } from 'lucide-react'
 import Avatar from '../components/Avatar.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
-import { getUserTitle } from '../constants/roles.js'
 
 // How each language code from the database is shown
 const languageLabels = {
@@ -12,27 +11,15 @@ const languageLabels = {
 
 export default function AccountPage() {
   const { user } = useAuth()
-  const title = getUserTitle(user)
-  const isCoach = user.role === 'coach'
 
   const details = [
-    { label: 'Rol', value: title },
     { label: 'Team', value: user.team },
     { label: 'E-mail', value: user.email },
     { label: 'Meldingen', value: user.notifications ? 'Aan' : 'Uit' },
     { label: 'Taal', value: languageLabels[user.language] },
   ]
 
-  // Team actions are for coaches only
-  const privacyLinks = [
-    { label: 'Wat de assistent kan zien', to: '/account/assistent' },
-    ...(isCoach
-      ? [
-          { label: 'Team overdragen aan een andere coach', to: '/account/team-overdragen' },
-          { label: 'Teamgegevens verwijderen', to: '/account/teamgegevens-verwijderen', danger: true },
-        ]
-      : []),
-  ]
+  const privacyLinks = [{ label: 'Wat de assistent kan zien', to: '/account/assistent' }]
 
   return (
     <div className="flex max-w-content flex-col gap-3">
@@ -41,9 +28,7 @@ export default function AccountPage() {
         <Avatar initials={user.initials} size="lg" />
         <div>
           <h2 className="text-2xl font-bold tracking-tight">{user.name}</h2>
-          <p className="text-muted">
-            {title} · {user.team}
-          </p>
+          <p className="text-muted">{user.team}</p>
         </div>
       </section>
 

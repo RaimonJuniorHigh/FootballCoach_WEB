@@ -9,9 +9,9 @@ const UPCOMING_LIMIT = 2
 export default function SessionsPage() {
   const today = todayISO()
 
-  // From today onwards, soonest first, max. UPCOMING_LIMIT
+  // Planned trainings from today onwards, soonest first, max. UPCOMING_LIMIT
   const upcoming = sessions
-    .filter((s) => s.date >= today)
+    .filter((s) => s.date >= today && s.status === 'planned')
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, UPCOMING_LIMIT)
 
@@ -36,7 +36,6 @@ export default function SessionsPage() {
                 key={s.id}
                 {...s}
                 onOpen={() => openSession(s.id)}
-                onCreate={() => console.log('training invullen', s.id)}
               />
             ))}
           </div>

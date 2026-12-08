@@ -28,8 +28,6 @@ export function AuthProvider({ children }) {
       email: found.email,
       name: found.name,
       initials: found.initials,
-      role: found.role,
-      title: found.title,
       team: found.team,
       notifications: found.notifications,
       language: found.language,

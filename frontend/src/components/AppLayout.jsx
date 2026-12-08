@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Outlet, useLocation, useMatch } from 'react-router'
-import { Plus } from 'lucide-react'
 import Sidebar, { navItems } from './Sidebar.jsx'
 import Header from './Header.jsx'
 import Greeting from './Greeting.jsx'
@@ -12,8 +11,6 @@ import { players } from '../data/mockData.js'
 const otherPages = [
   { id: 'account', path: '/account', label: 'Account' },
   { id: 'account-assistant', path: '/account/assistent', label: 'Wat de assistent kan zien' },
-  { id: 'account-handover', path: '/account/team-overdragen', label: 'Team overdragen' },
-  { id: 'account-delete', path: '/account/teamgegevens-verwijderen', label: 'Teamgegevens verwijderen' },
 ]
 
 // The app shell: sidebar + header + the current page (Outlet)
@@ -21,7 +18,6 @@ export default function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
   const { user } = useAuth()
-  const isCoach = user.role === 'coach'
   const playerMatch = useMatch('/team/:playerId')
 
   // Which page are we on? Read it from the URL.
@@ -49,18 +45,6 @@ export default function AppLayout() {
 
       <div className="flex flex-1 flex-col overflow-hidden">
         <Header title={title} onOpenMenu={() => setMobileOpen(true)}>
-          {active === 'sessions' && (
-            <button onClick={() => console.log('nieuwe sessie')} className="btn btn-primary btn-lg">
-              <Plus size={16} />
-              Nieuwe trainingssessie
-            </button>
-          )}
-          {active === 'squad' && isCoach && (
-            <button onClick={() => console.log('speler toevoegen')} className="btn btn-primary btn-lg">
-              <Plus size={16} />
-              Speler toevoegen
-            </button>
-          )}
           {active === 'today' && <TodayDateTime />}
         </Header>
 

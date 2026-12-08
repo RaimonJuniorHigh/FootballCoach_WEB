@@ -5,12 +5,8 @@ import FilterChips from '../components/FilterChips.jsx'
 import { players } from '../data/mockData.js'
 import { positions, lines } from '../constants/positions.js'
 import { matches } from '../lib/search.js'
-import { useAuth } from '../auth/AuthContext.jsx'
 
 export default function TeamPage() {
-  const { user } = useAuth()
-  const isCoach = user.role === 'coach'
-
   const [query, setQuery] = useState('')
   const [line, setLine] = useState('all')
 
@@ -37,12 +33,7 @@ export default function TeamPage() {
       </p>
 
       {visible.length > 0 ? (
-        <PlayersTable
-          players={visible}
-          canEdit={isCoach}
-          onEdit={(id) => console.log('bewerken', id)}
-          onDelete={(id) => console.log('verwijderen', id)}
-        />
+        <PlayersTable players={visible} />
       ) : (
         <p className="text-muted">Geen spelers gevonden. Probeer een andere zoekterm of positie.</p>
       )}

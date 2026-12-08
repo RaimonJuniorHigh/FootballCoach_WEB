@@ -9,30 +9,16 @@ export const club = {
   initials: 'SB',
 }
 
-// Mock accounts until the backend has a login endpoint.
-// Log in with: coach@svbudel.nl / fontys  or  speler@svbudel.nl / fontys
-// "role" comes from the database: 'coach' or 'player'.
-// "title" is the function within the team (optional, e.g. not for players).
+// Mock account until the backend has a login endpoint.
+// Log in with: speler@svbudel.nl / fontys
+// The web app is for players only; coaches use the native app.
 export const mockUsers = [
   {
     id: 1,
-    email: 'coach@svbudel.nl',
-    password: 'fontys',
-    name: 'Pep Guardiola',
-    initials: 'PG',
-    role: 'coach',
-    title: 'Hoofdtrainer',
-    team: 'JO17-1',
-    notifications: true,
-    language: 'nl',
-  },
-  {
-    id: 2,
     email: 'speler@svbudel.nl',
     password: 'fontys',
     name: 'Sem de Vries',
     initials: 'SV',
-    role: 'player',
     team: 'JO17-1',
     notifications: false,
     language: 'nl',
@@ -40,7 +26,7 @@ export const mockUsers = [
 ]
 
 // Trainings. "date" is ISO ('YYYY-MM-DD'), relative to today so the mock data never goes stale.
-// "status": planned | draft | ai | empty (upcoming) or done (past)
+// "status": planned | draft | ai | empty (upcoming) or done (past). Players only see planned and done.
 export const sessions = [
   // Upcoming
   { id: 1, title: 'Passen onder druk', focus: 'Passing', date: isoFromToday(2), duration: 75, players: 16, status: 'planned' },

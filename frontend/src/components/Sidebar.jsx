@@ -2,7 +2,6 @@ import { NavLink } from 'react-router'
 import { CalendarDays, House, ListChecks, Sparkles, Users, X } from 'lucide-react'
 import { club } from '../data/mockData.js'
 import { useAuth } from '../auth/AuthContext.jsx'
-import { getUserTitle } from '../constants/roles.js'
 import Avatar from './Avatar.jsx'
 import ClubLogo from './ClubLogo.jsx'
 
@@ -87,7 +86,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <Avatar initials={user.initials} />
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-sidebar-heading">{user.name}</div>
-            <div className="truncate text-xs text-muted">{getUserTitle(user)}</div>
+            <div className="truncate text-xs text-muted">{user.team}</div>
           </div>
         </NavLink>
       </aside>
