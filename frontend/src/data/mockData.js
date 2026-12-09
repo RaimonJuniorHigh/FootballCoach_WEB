@@ -39,15 +39,39 @@ export const sessions = [
   { id: 6, title: 'Pressing als team', focus: 'Pressing', date: isoFromToday(-9), duration: 90, players: 16, status: 'done' },
 ]
 
-// Players of the team. "position" is a code from constants/positions.js.
-// "status" is provisional: its meaning is still to be decided with the team.
+// Players. "status" is provisional: its meaning is still to be decided with the team.
+// "trainings" = trainings attended this season.
+// "developmentPoints" = open points: score (scale 1–4), previousScore (null = first reading),
+// openedOn (ISO, relative to today so it never goes stale).
 export const players = [
-  { id: 1, name: 'Daan Verhoeven', initials: 'DV', position: 'keeper', openPoints: 1, attendance: 100, status: 'in' },
-  { id: 2, name: 'Noah Bakker', initials: 'NB', position: 'right-back', openPoints: 3, attendance: 92, status: 'stalled' },
-  { id: 3, name: 'Thijs Peeters', initials: 'TP', position: 'centre-back', openPoints: 0, attendance: 75, status: 'out' },
-  { id: 4, name: 'Ruben Geurts', initials: 'RG', position: 'centre-back', openPoints: 0, attendance: 96, status: 'in' },
-  { id: 5, name: 'Jesse Daniëls', initials: 'JD', position: 'midfielder', openPoints: 1, attendance: 88, status: 'review' },
-  { id: 6, name: 'Bram Maas', initials: 'BM', position: 'midfielder', openPoints: 0, attendance: 100, status: 'in' },
-  { id: 7, name: 'Mees Koolen', initials: 'MK', position: 'left-wing', openPoints: 0, attendance: 92, status: 'in' },
-  { id: 8, name: 'Luuk Bekkers', initials: 'LB', position: 'striker', openPoints: 1, attendance: 96, status: 'in' },
+  {
+    id: 1, name: 'Daan Verhoeven', initials: 'DV', position: 'keeper', attendance: 100, trainings: 12, status: 'in',
+    developmentPoints: [
+      { id: 1, title: 'Opbouwen met de voet', score: 3.1, previousScore: 2.9, openedOn: isoFromToday(-14) },
+    ],
+  },
+  {
+    id: 2, name: 'Noah Bakker', initials: 'NB', position: 'right-back', attendance: 92, trainings: 11, status: 'stalled',
+    developmentPoints: [
+      { id: 1, title: '1-tegen-1 verdedigen', score: 2.8, previousScore: 2.8, openedOn: isoFromToday(-35) },
+      { id: 2, title: 'Lange diagonaal, zwakke voet', score: 3.4, previousScore: 2.8, openedOn: isoFromToday(-21) },
+      { id: 3, title: 'Timing van de overlap', score: 1.9, previousScore: null, openedOn: isoFromToday(-7) },
+    ],
+  },
+  { id: 3, name: 'Thijs Peeters', initials: 'TP', position: 'centre-back', attendance: 75, trainings: 9, status: 'out', developmentPoints: [] },
+  { id: 4, name: 'Ruben Geurts', initials: 'RG', position: 'centre-back', attendance: 96, trainings: 12, status: 'in', developmentPoints: [] },
+  {
+    id: 5, name: 'Jesse Daniëls', initials: 'JD', position: 'midfielder', attendance: 88, trainings: 10, status: 'review',
+    developmentPoints: [
+      { id: 1, title: 'Scannen voor balontvangst', score: 2.4, previousScore: null, openedOn: isoFromToday(-3) },
+    ],
+  },
+  { id: 6, name: 'Bram Maas', initials: 'BM', position: 'midfielder', attendance: 100, trainings: 12, status: 'in', developmentPoints: [] },
+  { id: 7, name: 'Mees Koolen', initials: 'MK', position: 'left-wing', attendance: 92, trainings: 11, status: 'in', developmentPoints: [] },
+  {
+    id: 8, name: 'Luuk Bekkers', initials: 'LB', position: 'striker', attendance: 96, trainings: 12, status: 'in',
+    developmentPoints: [
+      { id: 1, title: 'Afronden met links', score: 2.6, previousScore: 2.2, openedOn: isoFromToday(-28) },
+    ],
+  },
 ]

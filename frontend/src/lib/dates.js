@@ -24,3 +24,9 @@ export function formatDate(iso, options = { weekday: 'short', day: 'numeric', mo
   const [year, month, day] = iso.split('-').map(Number)
   return new Date(year, month - 1, day).toLocaleDateString('nl-NL', options)
 }
+
+// Whole weeks between an ISO date and today, e.g. 35 days ago -> 5
+export function weeksSince(iso) {
+  const days = Math.round((new Date(todayISO()) - new Date(iso)) / 86_400_000)
+  return Math.floor(days / 7)
+}

@@ -45,7 +45,7 @@ export default function PlayersTable({ players }) {
                 </div>
               </td>
               <td className="px-card py-3 text-sm text-muted">{positions[p.position]?.label}</td>
-              <td className="px-card py-3 text-sm text-muted">{p.openPoints}</td>
+              <td className="px-card py-3 text-sm text-muted">{p.developmentPoints.length}</td>
               <td className="px-card py-3 text-sm text-muted">{p.attendance}%</td>
               <td className="px-card py-3">
                 <span className="pill bg-line font-medium text-muted">{statusLabels[p.status]}</span>
