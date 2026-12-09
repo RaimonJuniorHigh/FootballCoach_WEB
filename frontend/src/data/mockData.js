@@ -39,37 +39,61 @@ export const sessions = [
   { id: 6, title: 'Pressing als team', focus: 'Pressing', date: isoFromToday(-9), duration: 90, players: 16, status: 'done' },
 ]
 
-// Players. "status" is provisional: its meaning is still to be decided with the team.
-// "trainings" = trainings attended this season.
-// "developmentPoints" = open points: score (scale 1–4), previousScore (null = first reading),
-// openedOn (ISO, relative to today so it never goes stale).
+// Players.
+// Public for teammates: name, number, position, age, stats (matches, goals, assists, cards).
+// Personal (only for the player's own dashboard): attendance, trainings, developmentPoints, status.
+// developmentPoints: score (scale 1–4), previousScore (null = first reading), openedOn (ISO, relative to today).
 export const players = [
   {
-    id: 1, name: 'Daan Verhoeven', initials: 'DV', position: 'keeper', attendance: 100, trainings: 12, status: 'in',
+    id: 1, name: 'Daan Verhoeven', initials: 'DV', number: 1, position: 'keeper', age: 16,
+    stats: { matches: 12, goals: 0, assists: 0, yellowCards: 1, redCards: 0 },
+    attendance: 100, trainings: 12, status: 'in',
     developmentPoints: [
       { id: 1, title: 'Opbouwen met de voet', score: 3.1, previousScore: 2.9, openedOn: isoFromToday(-14) },
     ],
   },
   {
-    id: 2, name: 'Noah Bakker', initials: 'NB', position: 'right-back', attendance: 92, trainings: 11, status: 'stalled',
+    id: 2, name: 'Noah Bakker', initials: 'NB', number: 2, position: 'right-back', age: 16,
+    stats: { matches: 11, goals: 1, assists: 3, yellowCards: 2, redCards: 0 },
+    attendance: 92, trainings: 11, status: 'stalled',
     developmentPoints: [
       { id: 1, title: '1-tegen-1 verdedigen', score: 2.8, previousScore: 2.8, openedOn: isoFromToday(-35) },
       { id: 2, title: 'Lange diagonaal, zwakke voet', score: 3.4, previousScore: 2.8, openedOn: isoFromToday(-21) },
       { id: 3, title: 'Timing van de overlap', score: 1.9, previousScore: null, openedOn: isoFromToday(-7) },
     ],
   },
-  { id: 3, name: 'Thijs Peeters', initials: 'TP', position: 'centre-back', attendance: 75, trainings: 9, status: 'out', developmentPoints: [] },
-  { id: 4, name: 'Ruben Geurts', initials: 'RG', position: 'centre-back', attendance: 96, trainings: 12, status: 'in', developmentPoints: [] },
   {
-    id: 5, name: 'Jesse Daniëls', initials: 'JD', position: 'midfielder', attendance: 88, trainings: 10, status: 'review',
+    id: 3, name: 'Thijs Peeters', initials: 'TP', number: 3, position: 'centre-back', age: 16,
+    stats: { matches: 8, goals: 1, assists: 0, yellowCards: 3, redCards: 1 },
+    attendance: 75, trainings: 9, status: 'out', developmentPoints: [],
+  },
+  {
+    id: 4, name: 'Ruben Geurts', initials: 'RG', number: 4, position: 'centre-back', age: 15,
+    stats: { matches: 12, goals: 2, assists: 1, yellowCards: 1, redCards: 0 },
+    attendance: 96, trainings: 12, status: 'in', developmentPoints: [],
+  },
+  {
+    id: 5, name: 'Jesse Daniëls', initials: 'JD', number: 6, position: 'midfielder', age: 16,
+    stats: { matches: 10, goals: 3, assists: 5, yellowCards: 0, redCards: 0 },
+    attendance: 88, trainings: 10, status: 'review',
     developmentPoints: [
       { id: 1, title: 'Scannen voor balontvangst', score: 2.4, previousScore: null, openedOn: isoFromToday(-3) },
     ],
   },
-  { id: 6, name: 'Bram Maas', initials: 'BM', position: 'midfielder', attendance: 100, trainings: 12, status: 'in', developmentPoints: [] },
-  { id: 7, name: 'Mees Koolen', initials: 'MK', position: 'left-wing', attendance: 92, trainings: 11, status: 'in', developmentPoints: [] },
   {
-    id: 8, name: 'Luuk Bekkers', initials: 'LB', position: 'striker', attendance: 96, trainings: 12, status: 'in',
+    id: 6, name: 'Bram Maas', initials: 'BM', number: 8, position: 'midfielder', age: 15,
+    stats: { matches: 12, goals: 4, assists: 6, yellowCards: 2, redCards: 0 },
+    attendance: 100, trainings: 12, status: 'in', developmentPoints: [],
+  },
+  {
+    id: 7, name: 'Mees Koolen', initials: 'MK', number: 10, position: 'left-wing', age: 16,
+    stats: { matches: 11, goals: 7, assists: 4, yellowCards: 0, redCards: 0 },
+    attendance: 92, trainings: 11, status: 'in', developmentPoints: [],
+  },
+  {
+    id: 8, name: 'Luuk Bekkers', initials: 'LB', number: 11, position: 'striker', age: 16,
+    stats: { matches: 12, goals: 11, assists: 2, yellowCards: 1, redCards: 0 },
+    attendance: 96, trainings: 12, status: 'in',
     developmentPoints: [
       { id: 1, title: 'Afronden met links', score: 2.6, previousScore: 2.2, openedOn: isoFromToday(-28) },
     ],

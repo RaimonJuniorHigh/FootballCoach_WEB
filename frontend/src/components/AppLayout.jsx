@@ -5,7 +5,6 @@ import Header from './Header.jsx'
 import Greeting from './Greeting.jsx'
 import TodayDateTime from './TodayDateTime.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
-import { players } from '../data/mockData.js'
 
 // Pages that are not in the nav, with their header title
 const otherPages = [
@@ -32,9 +31,7 @@ export default function AppLayout() {
   let title = current.label
   if (active === 'today') title = <Greeting />
   if (active === 'squad') title = user.team
-  if (playerMatch) {
-    title = players.find((p) => p.id === Number(playerMatch.params.playerId))?.name ?? 'Speler niet gevonden'
-  }
+  if (playerMatch) title = 'Spelerprofiel'
 
   // Detail pages get a link back to their parent page
   const back = playerMatch ? { to: '/team', label: 'Team' } : null

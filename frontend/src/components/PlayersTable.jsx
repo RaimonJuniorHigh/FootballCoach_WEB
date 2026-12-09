@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import Avatar from './Avatar.jsx'
 import { positions } from '../constants/positions.js'
 
-// Teammates see only name and position; personal data is for the player's own dashboard
+// Teammates see only public data: number, name, position, age
 export default function PlayersTable({ players }) {
   const navigate = useNavigate()
 
@@ -11,8 +11,13 @@ export default function PlayersTable({ players }) {
       <table className="w-full text-left">
         <thead className="text-sm text-muted">
           <tr>
+            <th scope="col" className="w-0 px-card py-3 font-semibold">
+              <span aria-hidden="true">#</span>
+              <span className="sr-only">Rugnummer</span>
+            </th>
             <th scope="col" className="px-card py-3 font-semibold">Speler</th>
             <th scope="col" className="px-card py-3 font-semibold">Positie</th>
+            <th scope="col" className="px-card py-3 font-semibold">Leeftijd</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-divider border-t border-divider">
@@ -22,6 +27,7 @@ export default function PlayersTable({ players }) {
               onClick={() => navigate(`/team/${p.id}`)}
               className="cursor-pointer transition-colors hover:bg-row-hover"
             >
+              <td className="px-card py-3 text-sm font-semibold text-muted tabular-nums">{p.number}</td>
               <td className="px-card py-3">
                 <div className="flex items-center gap-3">
                   <Avatar initials={p.initials} />
@@ -35,6 +41,7 @@ export default function PlayersTable({ players }) {
                 </div>
               </td>
               <td className="px-card py-3 text-sm text-muted">{positions[p.position]?.label}</td>
+              <td className="px-card py-3 text-sm text-muted">{p.age} jaar</td>
             </tr>
           ))}
         </tbody>
