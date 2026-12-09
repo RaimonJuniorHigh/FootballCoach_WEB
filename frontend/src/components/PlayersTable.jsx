@@ -2,14 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import Avatar from './Avatar.jsx'
 import { positions } from '../constants/positions.js'
 
-// Provisional labels: the meaning of these statuses is still to be decided with the team
-const statusLabels = {
-  in: 'Beschikbaar',
-  out: 'Afwezig',
-  stalled: 'Stagneert',
-  review: 'Evalueren',
-}
-
+// Teammates see only name and position; personal data is for the player's own dashboard
 export default function PlayersTable({ players }) {
   const navigate = useNavigate()
 
@@ -20,9 +13,6 @@ export default function PlayersTable({ players }) {
           <tr>
             <th scope="col" className="px-card py-3 font-semibold">Speler</th>
             <th scope="col" className="px-card py-3 font-semibold">Positie</th>
-            <th scope="col" className="px-card py-3 font-semibold">Open punten</th>
-            <th scope="col" className="px-card py-3 font-semibold">Aanwezigheid</th>
-            <th scope="col" className="px-card py-3 font-semibold">Status</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-divider border-t border-divider">
@@ -45,11 +35,6 @@ export default function PlayersTable({ players }) {
                 </div>
               </td>
               <td className="px-card py-3 text-sm text-muted">{positions[p.position]?.label}</td>
-              <td className="px-card py-3 text-sm text-muted">{p.developmentPoints.length}</td>
-              <td className="px-card py-3 text-sm text-muted">{p.attendance}%</td>
-              <td className="px-card py-3">
-                <span className="pill bg-line font-medium text-muted">{statusLabels[p.status]}</span>
-              </td>
             </tr>
           ))}
         </tbody>

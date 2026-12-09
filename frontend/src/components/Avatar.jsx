@@ -1,7 +1,7 @@
-// Round initials. Decorative: the name is always shown next to it.
+// Initials are 1/3 of the circle in every size: 36px / 12px and 72px / 24px
 const sizes = {
   sm: 'h-9 w-9 text-xs',
-  lg: 'h-16 w-16 text-xl',
+  lg: 'h-18 w-18 text-2xl',
 }
 
 export default function Avatar({ initials, size = 'sm' }) {

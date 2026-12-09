@@ -36,6 +36,9 @@ export default function AppLayout() {
     title = players.find((p) => p.id === Number(playerMatch.params.playerId))?.name ?? 'Speler niet gevonden'
   }
 
+  // Detail pages get a link back to their parent page
+  const back = playerMatch ? { to: '/team', label: 'Team' } : null
+
   return (
     <div className="flex h-screen">
       <Sidebar
@@ -44,7 +47,7 @@ export default function AppLayout() {
       />
 
       <div className="flex flex-1 flex-col overflow-hidden">
-        <Header title={title} onOpenMenu={() => setMobileOpen(true)}>
+        <Header title={title} back={back} onOpenMenu={() => setMobileOpen(true)}>
           {active === 'today' && <TodayDateTime />}
         </Header>
 

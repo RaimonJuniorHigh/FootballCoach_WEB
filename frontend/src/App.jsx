@@ -25,7 +25,6 @@ export default function App() {
           <Route path="/team/:playerId" element={<PlayerPage />} />
           <Route path="/trainingen" element={<SessionsPage />} />
           <Route path="/oefeningen" element={<PlaceholderPage label="Oefeningen" />} />
-          <Route path="/ai-assistent" element={<PlaceholderPage label="AI Assistant" />} />
 
           <Route path="/account" element={<AccountPage />} />
           <Route path="/account/assistent" element={<PlaceholderPage label="Wat de assistent kan zien" />} />
