@@ -46,6 +46,7 @@
   --color-header-text: var(--color-ink);
   --color-header-icon: var(--color-muted);
   --color-header-hover: var(--color-sand);
+  --color-header-subtle: var(--color-muted);        /* secondary text in the header, e.g. the breadcrumb */
 
   /* Content cards */
   --color-card: #ffffff;

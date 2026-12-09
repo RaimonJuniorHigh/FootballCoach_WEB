@@ -19,7 +19,7 @@ export default function Header({ title, back, onOpenMenu, children }) {
           <nav aria-label="Kruimelpad" className="absolute bottom-full left-0 mb-1">
             <Link
               to={back.to}
-              className="-ml-1.5 flex items-center gap-0.5 rounded-sm text-sm font-semibold text-muted transition-colors
+              className="-ml-1.5 flex items-center gap-0.5 rounded-sm text-meta font-medium text-header-subtle transition-colors
                 hover:text-header-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               <ChevronLeft size={16} aria-hidden="true" />
