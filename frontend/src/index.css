@@ -102,7 +102,7 @@
   
   /* Inputs on light pages */
   --color-input: var(--color-card);                 /* white field */
-  --color-input-border: #878c83;                    /* 3:1 on the page background (WCAG); "transparent" to hide */
+  --color-input-border: transparent;                    /* 3:1 on the page background (WCAG); "transparent" to hide */
 
   /* Avatar */
   --color-avatar-text: var(--color-body);
