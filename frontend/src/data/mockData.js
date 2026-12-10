@@ -13,11 +13,11 @@ export const club = {
 // An account belongs to a player (playerId); name and initials come from that player.
 export const mockUsers = [
   {
-    id: 1, email: 'speler@svbudel.nl', password: 'fontys', playerId: 9,
+    id: 1, email: 'sem@test.nl', password: 'fontys', playerId: 9,
     team: 'JO17-1', notifications: false, language: 'nl',
   },
   {
-    id: 2, email: 'noah@svbudel.nl', password: 'fontys', playerId: 2,
+    id: 2, email: 'noah@test.nl', password: 'fontys', playerId: 2,
     team: 'JO17-1', notifications: true, language: 'nl',
   },
 ]

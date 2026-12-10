@@ -5,8 +5,10 @@ import FilterChips from '../components/FilterChips.jsx'
 import { players } from '../data/mockData.js'
 import { positions, lines } from '../constants/positions.js'
 import { matches } from '../lib/search.js'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 export default function TeamPage() {
+  const { user } = useAuth()
   const [query, setQuery] = useState('')
   const [line, setLine] = useState('all')
 
@@ -33,7 +35,7 @@ export default function TeamPage() {
       </p>
 
       {visible.length > 0 ? (
-        <PlayersTable players={visible} />
+        <PlayersTable players={visible} currentPlayerId={user.playerId} />
       ) : (
         <p className="text-muted">Geen spelers gevonden. Probeer een andere zoekterm of positie.</p>
       )}

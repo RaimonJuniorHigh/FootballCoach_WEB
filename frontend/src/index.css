@@ -99,6 +99,7 @@
   --color-divider: var(--color-line);   /* lines between rows */
   --color-danger: var(--color-warn);    /* destructive actions, 7:1 on white */
   --color-row-hover: color-mix(in oklab, var(--color-page) 60%, transparent);   /* table row under the mouse: page background at 60% */
+  --color-row-self: var(--color-mint);              /* the logged-in player's own row in a list */
   
   /* Inputs on light pages */
   --color-input: var(--color-card);                 /* white field */
