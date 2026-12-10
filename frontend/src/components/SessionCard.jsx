@@ -1,20 +1,24 @@
 import { CalendarDays, Clock, Users } from 'lucide-react'
 import { formatDate } from '../lib/dates.js'
 
-// An upcoming training. Players only see planned trainings, so no status badge is needed.
-export default function SessionCard({ title, focus, date, duration, players, onOpen }) {
-  return (
-    <article className="card flex flex-col gap-4 p-card transition-shadow hover:shadow-md">
-      {/* What */}
-      <h3 className="text-lg font-bold tracking-tight text-ink">{title}</h3>
+// An upcoming training slot: planned (filled in by the coach) or empty (not filled in yet)
+export default function SessionCard({ title, focus, date, duration, players, status, onOpen }) {
+  const isEmpty = status === 'empty'
 
-      {/* When */}
+  return (
+    <article className={`card flex flex-col gap-4 p-card ${isEmpty ? '' : 'transition-shadow hover:shadow-md'}`}>
+      {/* What */}
+      <h3 className={`text-lg font-bold tracking-tight ${isEmpty ? 'text-muted' : 'text-ink'}`}>
+        {isEmpty ? 'Nog niet voorbereid' : title}
+      </h3>
+
+      {/* When: always directly under the title, so it lines up across cards */}
       <div className="flex flex-wrap gap-4 text-sm text-muted">
         <span className="flex items-center gap-1.5"><CalendarDays size={16} />{formatDate(date)}</span>
-        {duration != null && (
+        {!isEmpty && duration != null && (
           <span className="flex items-center gap-1.5"><Clock size={16} />{duration} min</span>
         )}
-        {players != null && (
+        {!isEmpty && players != null && (
           <span className="flex items-center gap-1.5"><Users size={16} />{players} spelers</span>
         )}
       </div>
@@ -26,10 +30,12 @@ export default function SessionCard({ title, focus, date, duration, players, onO
         </span>
       )}
 
-      {/* Action */}
-      <button onClick={onOpen} className="btn btn-secondary mt-auto self-start">
-        Training bekijken
-      </button>
+      {/* Action: an empty slot has nothing to view yet */}
+      {!isEmpty && (
+        <button onClick={onOpen} className="btn btn-secondary mt-auto self-start">
+          Training bekijken
+        </button>
+      )}
     </article>
   )
 }

@@ -9,9 +9,9 @@ const UPCOMING_LIMIT = 2
 export default function SessionsPage() {
   const today = todayISO()
 
-  // Planned trainings from today onwards, soonest first, max. UPCOMING_LIMIT
+  // The next UPCOMING_LIMIT slots from today onwards, planned or not
   const upcoming = sessions
-    .filter((s) => s.date >= today && s.status === 'planned')
+    .filter((s) => s.date >= today)
     .sort((a, b) => a.date.localeCompare(b.date))
     .slice(0, UPCOMING_LIMIT)
 
