@@ -9,19 +9,16 @@ export const club = {
   initials: 'SB',
 }
 
-// Mock account until the backend has a login endpoint.
-// Log in with: speler@svbudel.nl / fontys
-// The web app is for players only; coaches use the native app.
+// Mock accounts until the backend has a login endpoint. Password for all: fontys
+// An account belongs to a player (playerId); name and initials come from that player.
 export const mockUsers = [
   {
-    id: 1,
-    email: 'speler@svbudel.nl',
-    password: 'fontys',
-    name: 'Sem de Vries',
-    initials: 'SV',
-    team: 'JO17-1',
-    notifications: false,
-    language: 'nl',
+    id: 1, email: 'speler@svbudel.nl', password: 'fontys', playerId: 9,
+    team: 'JO17-1', notifications: false, language: 'nl',
+  },
+  {
+    id: 2, email: 'noah@svbudel.nl', password: 'fontys', playerId: 2,
+    team: 'JO17-1', notifications: true, language: 'nl',
   },
 ]
 
@@ -78,6 +75,14 @@ export const players = [
     attendance: 88, trainings: 10, status: 'review',
     developmentPoints: [
       { id: 1, title: 'Scannen voor balontvangst', score: 2.4, previousScore: null, openedOn: isoFromToday(-3) },
+    ],
+  },
+  {
+    id: 9, name: 'Sem de Vries', initials: 'SV', number: 7, position: 'right-wing', age: 16,
+    stats: { matches: 12, goals: 5, assists: 7, yellowCards: 1, redCards: 0 },
+    attendance: 96, trainings: 12, status: 'in',
+    developmentPoints: [
+      { id: 1, title: 'Diepgang zoeken achter de verdediging', score: 2.5, previousScore: 2.1, openedOn: isoFromToday(-21) },
     ],
   },
   {

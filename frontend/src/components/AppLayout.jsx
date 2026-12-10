@@ -49,7 +49,9 @@ export default function AppLayout() {
         </Header>
 
         <main className="flex-1 overflow-y-auto px-page pt-1 pb-page">
-          <Outlet />
+          <div className="max-w-wide">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

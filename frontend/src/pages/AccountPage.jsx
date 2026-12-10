@@ -22,7 +22,7 @@ export default function AccountPage() {
   const privacyLinks = [{ label: 'Wat de assistent kan zien', to: '/account/assistent' }]
 
   return (
-    <div className="flex max-w-content flex-col gap-3">
+    <div className="flex flex-col gap-3 lg:w-1/2">
       {/* Profile */}
       <section className="card flex items-center gap-5 p-card">
         <Avatar initials={user.initials} size="lg" />
