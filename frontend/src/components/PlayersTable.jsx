@@ -10,16 +10,16 @@ export default function PlayersTable({ players, currentPlayerId }) {
 
   return (
     <div className="card overflow-hidden">
-      <table className="w-full text-left">
+      <table className="w-full table-fixed text-left">
         <thead className="text-sm text-muted">
           <tr>
-            <th scope="col" className="w-0 px-card py-3 font-semibold">
+            <th scope="col" className="w-16 px-card py-3 font-semibold">
               <span aria-hidden="true">#</span>
               <span className="sr-only">Rugnummer</span>
             </th>
             <th scope="col" className="px-card py-3 font-semibold">Speler</th>
-            <th scope="col" className="px-card py-3 font-semibold">Positie</th>
-            <th scope="col" className="px-card py-3 font-semibold">Leeftijd</th>
+            <th scope="col" className="w-1/4 px-card py-3 font-semibold">Positie</th>
+            <th scope="col" className="w-1/4 px-card py-3 font-semibold">Leeftijd</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-divider border-t border-divider">
