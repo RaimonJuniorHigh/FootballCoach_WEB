@@ -1,30 +1,16 @@
 import { CalendarDays, Clock, Users } from 'lucide-react'
 import { formatDate } from '../lib/dates.js'
 
-// Status -> badge styles. Write full class names out: Tailwind can't see
-// classes you build with strings like `bg-${color}`.
-const statusStyles = {
-  planned: { label: 'Gepland', className: 'bg-mint text-pitch' },
-  draft: { label: 'Concept', className: 'bg-amber-soft text-amber' },
-  ai: { label: 'AI-voorstel', className: 'bg-ai text-ai-text' },
-  empty: { label: 'Leeg', className: 'bg-line text-muted' },
-}
-
-export default function SessionCard({ title, focus, date, duration, players, status, onOpen, onCreate }) {
-  const badge = statusStyles[status] ?? statusStyles.planned
+// An upcoming training slot: planned (filled in by the coach) or empty (not filled in yet)
+export default function SessionCard({ title, focus, date, duration, players, status, onOpen }) {
   const isEmpty = status === 'empty'
 
   return (
-    <article className="card flex flex-col gap-4 p-card transition-shadow hover:shadow-md">
+    <article className={`card flex flex-col gap-4 p-card ${isEmpty ? '' : 'transition-shadow hover:shadow-md'}`}>
       {/* What */}
-      <div className="flex items-start justify-between gap-3">
-        <h3 className={`text-lg font-bold tracking-tight ${isEmpty ? 'text-muted' : 'text-ink'}`}>
-          {isEmpty ? 'Nog niet voorbereid' : title}
-        </h3>
-        <span className={`pill shrink-0 ${badge.className}`}>
-          {badge.label}
-        </span>
-      </div>
+      <h3 className={`text-lg font-bold tracking-tight ${isEmpty ? 'text-muted' : 'text-ink'}`}>
+        {isEmpty ? 'Nog niet voorbereid' : title}
+      </h3>
 
       {/* When: always directly under the title, so it lines up across cards */}
       <div className="flex flex-wrap gap-4 text-sm text-muted">
@@ -44,12 +30,8 @@ export default function SessionCard({ title, focus, date, duration, players, sta
         </span>
       )}
 
-      {/* Action */}
-      {isEmpty ? (
-        <button onClick={onCreate} className="btn btn-secondary mt-auto self-start">
-          Training invullen
-        </button>
-      ) : (
+      {/* Action: an empty slot has nothing to view yet */}
+      {!isEmpty && (
         <button onClick={onOpen} className="btn btn-secondary mt-auto self-start">
           Training bekijken
         </button>

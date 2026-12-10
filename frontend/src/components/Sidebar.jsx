@@ -1,18 +1,16 @@
 import { NavLink } from 'react-router'
-import { CalendarDays, House, ListChecks, Sparkles, Users, X } from 'lucide-react'
+import { CalendarDays, House, ListChecks, Users, X } from 'lucide-react'
 import { club } from '../data/mockData.js'
 import { useAuth } from '../auth/AuthContext.jsx'
-import { getUserTitle } from '../constants/roles.js'
 import Avatar from './Avatar.jsx'
 import ClubLogo from './ClubLogo.jsx'
 
-// The menu. "soon" shows a small lime label for pages that are not built yet.
+// Menu
 export const navItems = [
   { id: 'today', label: 'Vandaag', icon: House, path: '/' },
   { id: 'squad', label: 'Team', icon: Users, path: '/team' },
   { id: 'sessions', label: 'Trainingssessies', icon: CalendarDays, path: '/trainingen' },
   { id: 'drills', label: 'Oefeningen', icon: ListChecks, path: '/oefeningen' },
-  { id: 'assistant', label: 'AI Assistant', icon: Sparkles, path: '/ai-assistent', soon: true },
 ]
 
 export default function Sidebar({ mobileOpen, onCloseMobile }) {
@@ -45,7 +43,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <button
             onClick={onCloseMobile}
             className="rounded-full p-1.5 hover:bg-sidebar-hover lg:hidden"
-            aria-label="Close sidebar"
+            aria-label="Menu sluiten"
           >
             <X size={20} />
           </button>
@@ -53,7 +51,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
 
         {/* Nav */}
         <nav className="flex flex-1 flex-col gap-1 overflow-y-auto">
-          {navItems.map(({ id, label, icon: Icon, path, soon }) => (
+          {navItems.map(({ id, label, icon: Icon, path }) => (
             <NavLink
               key={id}
               to={path}
@@ -67,9 +65,6 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
             >
               <Icon size={16} strokeWidth={1.75} className="shrink-0" />
               <span className="flex-1 text-left">{label}</span>
-              {soon && (
-                <span className="pill bg-ai text-ai-text">Soon</span>
-              )}
             </NavLink>
           ))}
         </nav>
@@ -87,7 +82,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <Avatar initials={user.initials} />
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold text-sidebar-heading">{user.name}</div>
-            <div className="truncate text-xs text-muted">{getUserTitle(user)}</div>
+            <div className="truncate text-xs text-muted">{user.team}</div>
           </div>
         </NavLink>
       </aside>

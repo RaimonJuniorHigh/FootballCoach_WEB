@@ -9,8 +9,6 @@ import { useAuth } from '../auth/AuthContext.jsx'
 
 export default function TeamPage() {
   const { user } = useAuth()
-  const isCoach = user.role === 'coach'
-
   const [query, setQuery] = useState('')
   const [line, setLine] = useState('all')
 
@@ -37,12 +35,7 @@ export default function TeamPage() {
       </p>
 
       {visible.length > 0 ? (
-        <PlayersTable
-          players={visible}
-          canEdit={isCoach}
-          onEdit={(id) => console.log('bewerken', id)}
-          onDelete={(id) => console.log('verwijderen', id)}
-        />
+        <PlayersTable players={visible} currentPlayerId={user.playerId} />
       ) : (
         <p className="text-muted">Geen spelers gevonden. Probeer een andere zoekterm of positie.</p>
       )}

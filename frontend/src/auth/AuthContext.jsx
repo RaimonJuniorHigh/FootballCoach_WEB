@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react'
-import { mockUsers } from '../data/mockData.js'
+import { mockUsers, players } from '../data/mockData.js'
 
 const AuthContext = createContext(null)
 
@@ -22,14 +22,16 @@ export function AuthProvider({ children }) {
     )
     if (!found) return false
 
+    // The account holds the settings; name and initials come from the linked player
+    const player = players.find((p) => p.id === found.playerId)
+
     // Keep everything except the password
     const loggedIn = {
       id: found.id,
+      playerId: found.playerId,
       email: found.email,
-      name: found.name,
-      initials: found.initials,
-      role: found.role,
-      title: found.title,
+      name: player.name,
+      initials: player.initials,
       team: found.team,
       notifications: found.notifications,
       language: found.language,

@@ -26,9 +26,9 @@
   --color-stone: #cfcbc2; /* input borders */
   --color-avatar: #dfdcd3;
 
-  --color-warn: #9a3412; /* "stalled" */
+  --color-warn: #9a3412; /* warnings, destructive actions */
   --color-warn-soft: #fdebd8;
-  --color-amber: #8a5a1c; /* "draft" */
+  --color-amber: #8a5a1c; /* warning messages */
   --color-amber-soft: #f6ebd9;
   --color-red: #b42318; /* errors */
   --color-red-soft: #fee4e2;
@@ -46,6 +46,7 @@
   --color-header-text: var(--color-ink);
   --color-header-icon: var(--color-muted);
   --color-header-hover: var(--color-sand);
+  --color-header-subtle: var(--color-muted);        /* secondary text in the header, e.g. the breadcrumb */
 
   /* Content cards */
   --color-card: #ffffff;
@@ -59,8 +60,6 @@
 
   /* Dark layer behind the mobile sidebar */
   --color-overlay: rgb(16 24 15 / 0.55);
-  
-  /* ---- Added: global tokens ---- */
 
   /* Brand roles (so components never need raw palette names) */
   --color-brand-hover: var(--color-pitch-hover);
@@ -98,10 +97,11 @@
   --color-divider: var(--color-line);   /* lines between rows */
   --color-danger: var(--color-warn);    /* destructive actions, 7:1 on white */
   --color-row-hover: color-mix(in oklab, var(--color-page) 60%, transparent);   /* table row under the mouse: page background at 60% */
-  
+  --color-row-self: var(--color-mint);              /* the logged-in player's own row in a list */
+
   /* Inputs on light pages */
   --color-input: var(--color-card);                 /* white field */
-  --color-input-border: #878c83;                    /* 3:1 on the page background (WCAG); "transparent" to hide */
+  --color-input-border: transparent;                /* hidden, as in the prototype; use #878c83 for a visible 3:1 edge (WCAG) */
 
   /* Avatar */
   --color-avatar-text: var(--color-body);
@@ -134,8 +134,8 @@
   --spacing-page: calc((var(--spacing-topbar) - var(--text-page-title--line-height)) / 2);   /* = space above the page title, so content is inset evenly from top and left */
   --spacing-sidebar: 16rem;   /* 256px */
   --spacing-control: 3rem;    /* 48px: height of inputs and buttons that sit together */
-  --container-content: 32rem;   /* 512px: max width of one-column pages (account, forms) */
-  --spacing-card: 1.5rem;    /* 24px: inner padding of cards and tables, horizontally */
+  --container-wide: 80rem;    /* 1280px: max width of the content area, only reached on large screens */
+  --spacing-card: 1.5rem;     /* 24px: inner padding of cards and tables, horizontally */
 
   /* Shape */
   --radius-card: 1.5rem;      /* 24px, same as rounded-3xl */
