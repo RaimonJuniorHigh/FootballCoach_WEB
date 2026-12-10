@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router'
 import Avatar from './Avatar.jsx'
 import { positions } from '../constants/positions.js'
+import SelfBadge from './SelfBadge.jsx'
 
 // Teammates see only public data: number, name, position, age.
 // currentPlayerId: the logged-in player, whose row is marked with "Jij"
@@ -42,7 +43,7 @@ export default function PlayersTable({ players, currentPlayerId }) {
                     >
                       {p.name}
                     </Link>
-                    {isSelf && <span className="pill bg-brand text-on-brand">Jij</span>}
+                    {isSelf && <SelfBadge />}
                   </div>
                 </td>
                 <td className="px-card py-3 text-sm text-muted">{positions[p.position]?.label}</td>

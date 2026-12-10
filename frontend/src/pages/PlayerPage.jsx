@@ -3,9 +3,12 @@ import Avatar from '../components/Avatar.jsx'
 import StatTile from '../components/StatTile.jsx'
 import { players } from '../data/mockData.js'
 import { positions } from '../constants/positions.js'
+import SelfBadge from '../components/SelfBadge.jsx'
+import { useAuth } from '../auth/AuthContext.jsx'
 
 // A teammate's profile: public data only (no attendance or development points)
 export default function PlayerPage() {
+  const { user } = useAuth()
   const { playerId } = useParams()
   const player = players.find((p) => p.id === Number(playerId))
 
@@ -14,6 +17,7 @@ export default function PlayerPage() {
   }
 
   const { stats } = player
+  const isSelf = player.id === user.playerId
 
   return (
     <div className="flex flex-col gap-6">
@@ -21,7 +25,10 @@ export default function PlayerPage() {
       <section className="flex items-center gap-5">
         <Avatar initials={player.initials} size="lg" />
         <div className="flex flex-col gap-1">
-          <h2 className="text-2xl font-bold tracking-tight">{player.name}</h2>
+          <div className="flex items-center gap-3">
+            <h2 className="text-2xl font-bold tracking-tight">{player.name}</h2>
+            {isSelf && <SelfBadge />}
+          </div>
           <p className="flex items-center gap-2 text-muted">
             <span>
               <span className="sr-only">Rugnummer </span>#{player.number}
