@@ -5,7 +5,7 @@ import { useAuth } from '../auth/AuthContext.jsx'
 import Avatar from './Avatar.jsx'
 import ClubLogo from './ClubLogo.jsx'
 
-// The menu. "soon" shows a small lime label for pages that are not built yet.
+// Menu
 export const navItems = [
   { id: 'today', label: 'Vandaag', icon: House, path: '/' },
   { id: 'squad', label: 'Team', icon: Users, path: '/team' },
@@ -43,7 +43,7 @@ export default function Sidebar({ mobileOpen, onCloseMobile }) {
           <button
             onClick={onCloseMobile}
             className="rounded-full p-1.5 hover:bg-sidebar-hover lg:hidden"
-            aria-label="Close sidebar"
+            aria-label="Menu sluiten"
           >
             <X size={20} />
           </button>

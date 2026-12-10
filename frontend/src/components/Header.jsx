@@ -8,7 +8,7 @@ export default function Header({ title, back, onOpenMenu, children }) {
       <button
         onClick={onOpenMenu}
         className="rounded-md p-2 text-header-icon hover:bg-header-hover lg:hidden"
-        aria-label="Open sidebar"
+        aria-label="Menu openen"
       >
         <Menu size={20} />
       </button>

@@ -29,7 +29,7 @@ export default function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/account/assistent" element={<PlaceholderPage label="Wat de assistent kan zien" />} />
 
-          <Route path="*" element={<PlaceholderPage label="Deze pagina bestaat niet" />} />
+          <Route path="*" element={<p className="text-muted">Deze pagina bestaat niet.</p>} />
         </Route>
       </Route>
     </Routes>

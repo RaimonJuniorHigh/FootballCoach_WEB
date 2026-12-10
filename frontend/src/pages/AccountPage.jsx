@@ -43,15 +43,14 @@ export default function AccountPage() {
       </dl>
 
       {/* Privacy */}
-      <h2 className="mt-6 text-section-title">Privacy</h2>
+      <h2 className="text-section-title">Privacy</h2>
       <ul className="card divide-y divide-divider overflow-hidden px-card">
-        {privacyLinks.map(({ label, to, danger }) => (
+        {privacyLinks.map(({ label, to }) => (
           <li key={to}>
             <Link
               to={to}
-              className={`-mx-card flex items-center justify-between gap-4 px-card py-4 transition-colors hover:bg-row-hover
-                focus-visible:bg-row-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus
-                ${danger ? 'text-danger' : ''}`}
+              className="-mx-card flex items-center justify-between gap-4 px-card py-4 transition-colors hover:bg-row-hover
+                focus-visible:bg-row-hover focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus"
             >
               {label}
               <ChevronRight size={18} className="-mr-1.5 shrink-0 text-muted" />
@@ -60,7 +59,7 @@ export default function AccountPage() {
         ))}
       </ul>
 
-      <Link to="/logout" className="btn btn-secondary btn-lg mt-4 self-start">
+      <Link to="/logout" className="btn btn-secondary btn-lg self-start">
         <LogOut size={16} />
         Uitloggen
       </Link>

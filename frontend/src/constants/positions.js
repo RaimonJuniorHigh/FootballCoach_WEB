@@ -1,5 +1,5 @@
 // Positions as the database will send them (code), with their Dutch label
-// and the line they belong to (used by the filters in the next commit).
+// and the line they belong to (used by the team filters).
 export const positions = {
   keeper: { label: 'Keeper', line: 'keeper' },
   'right-back': { label: 'Rechtsback', line: 'defence' },
