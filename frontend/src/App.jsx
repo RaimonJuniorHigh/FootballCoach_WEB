@@ -8,6 +8,7 @@ import SessionsPage from './pages/SessionsPage.jsx'
 import PlaceholderPage from './pages/PlaceholderPage.jsx'
 import TeamPage from './pages/TeamPage.jsx'
 import PlayerPage from './pages/PlayerPage.jsx'
+import TodayPage from './pages/TodayPage.jsx'
 
 export default function App() {
   return (
@@ -20,7 +21,7 @@ export default function App() {
       <Route element={<RequireAuth />}>
         {/* Pages inside the app shell (sidebar + header) */}
         <Route element={<AppLayout />}>
-          <Route path="/" element={<PlaceholderPage label="Vandaag" />} />
+          <Route path="/" element={<TodayPage />} />
           <Route path="/team" element={<TeamPage />} />
           <Route path="/team/:playerId" element={<PlayerPage />} />
           <Route path="/trainingen" element={<SessionsPage />} />

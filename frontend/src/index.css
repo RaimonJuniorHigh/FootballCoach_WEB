@@ -76,6 +76,7 @@
 
   /* Keyboard focus ring */
   --color-focus: var(--color-brand);
+  --color-focus-on-brand: var(--color-lime);          /* focus ring on dark green surfaces (hero card) */
 
   /* Accent button (lime) */
   --color-accent: var(--color-lime);

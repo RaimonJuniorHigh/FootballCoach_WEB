@@ -1,24 +1,14 @@
 import SessionCard from '../components/SessionCard.jsx'
 import PastSessionsTable from '../components/PastSessionsTable.jsx'
 import { sessions } from '../data/mockData.js'
-import { todayISO } from '../lib/dates.js'
+import { getUpcoming, getPast } from '../lib/sessions.js'
 
 // How many upcoming trainings to show as cards (2 trainings per week)
 const UPCOMING_LIMIT = 2
 
 export default function SessionsPage() {
-  const today = todayISO()
-
-  // The next UPCOMING_LIMIT slots from today onwards, planned or not
-  const upcoming = sessions
-    .filter((s) => s.date >= today)
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .slice(0, UPCOMING_LIMIT)
-
-  // Before today, newest first
-  const past = sessions
-    .filter((s) => s.date < today)
-    .sort((a, b) => b.date.localeCompare(a.date))
+  const upcoming = getUpcoming(sessions, UPCOMING_LIMIT)
+  const past = getPast(sessions)
 
   function openSession(id) {
     console.log('open', id)
