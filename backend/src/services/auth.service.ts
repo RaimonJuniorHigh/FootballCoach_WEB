@@ -15,8 +15,8 @@ export type SessionUser = {
 
 function toSessionUser(account: Account): SessionUser {
   return {
-    id: account.playerId,
-    playerId: account.playerId,
+    id: Number(account.playerId),
+    playerId: Number(account.playerId),
     email: account.email,
     name: account.name,
     initials: initials(account.name),

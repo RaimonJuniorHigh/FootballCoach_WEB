@@ -23,7 +23,7 @@ export type PlayerProfile = PlayerSummary & {
 
 function summary(row: PlayerRow): PlayerSummary {
   return {
-    id: row.id,
+    id: Number(row.id),
     name: row.name,
     initials: initials(row.name),
     number: row.number,
