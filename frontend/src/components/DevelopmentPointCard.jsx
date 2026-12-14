@@ -25,7 +25,7 @@ export default function DevelopmentPointCard({ title, score, previousScore, open
   const trend = getTrend(score, previousScore)
 
   return (
-    <li className="card flex flex-col gap-3 p-card">
+    <article className="card flex h-full flex-col gap-3 p-card">
       <div className="flex items-baseline justify-between gap-4">
         <h3 className="text-lg font-bold tracking-tight">{title}</h3>
         <p className="font-bold text-brand">
@@ -44,6 +44,6 @@ export default function DevelopmentPointCard({ title, score, previousScore, open
         <span className="text-muted">{openLabel(openedOn)}</span>
         <span className={`font-semibold ${trend.className}`}>{trend.label}</span>
       </div>
-    </li>
+    </article>
   )
 }

@@ -34,7 +34,9 @@ export default function DrillsPage() {
           <h2 className="text-section-title">Aanbevolen voor jou</h2>
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {recommended.map((drill) => (
-              <DrillCard key={drill.id} {...drill} />
+              <li key={drill.id}>
+                <DrillCard {...drill} />
+              </li>
             ))}
           </ul>
         </section>

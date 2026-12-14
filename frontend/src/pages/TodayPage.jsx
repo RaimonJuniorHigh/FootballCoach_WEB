@@ -1,8 +1,11 @@
 import NextSessionCard from '../components/NextSessionCard.jsx'
 import StatTile from '../components/StatTile.jsx'
 import DevelopmentPointCard from '../components/DevelopmentPointCard.jsx'
-import { players, sessions } from '../data/mockData.js'
+import DrillCard from '../components/DrillCard.jsx'
+import TextLink from '../components/TextLink.jsx'
+import { drills, players, sessions } from '../data/mockData.js'
 import { getUpcoming } from '../lib/sessions.js'
+import { getDrillFor } from '../lib/drills.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 
 // Vandaag: the player's own dashboard. Personal data, only visible to the player.
@@ -31,21 +34,43 @@ export default function TodayPage() {
         )}
       </div>
 
-      {/* Bottom: development points (left); exercises come on the right in the next step */}
-      <div className="grid gap-10 lg:grid-cols-2">
-        <section className="flex flex-col gap-4">
+      {/* Bottom: one row per development point, with the exercise that fits it */}
+      <section className="flex flex-col gap-4">
+        {/* Headings: two columns on large screens; on narrow screens the exercise follows its point */}
+        <div className="grid gap-x-10 gap-y-2 lg:grid-cols-2">
           <h2 className="text-section-title">Jouw ontwikkelpunten</h2>
-          {points.length > 0 ? (
-            <ul className="flex flex-col gap-3">
-              {points.map((point) => (
-                <DevelopmentPointCard key={point.id} {...point} />
-              ))}
-            </ul>
-          ) : (
-            <p className="text-muted">Je hebt geen open ontwikkelpunten.</p>
-          )}
-        </section>
-      </div>
+          <div className="hidden items-center justify-between gap-4 lg:flex">
+            <h2 className="text-section-title">Oefen hiermee</h2>
+            <TextLink to="/oefeningen">Alle oefeningen</TextLink>
+          </div>
+        </div>
+
+        {points.length > 0 ? (
+          <ul className="flex flex-col gap-3">
+            {points.map((point) => {
+              const drill = getDrillFor(point, drills)
+
+              return (
+                <li key={point.id} className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
+                  <DevelopmentPointCard {...point} />
+                  {drill ? (
+                    <DrillCard {...drill} />
+                  ) : (
+                    <p className="self-center text-sm text-muted">Nog geen oefening voor dit punt.</p>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+        ) : (
+          <p className="text-muted">Je hebt geen open ontwikkelpunten.</p>
+        )}
+
+        {/* On narrow screens the link sits below the list */}
+        <div className="lg:hidden">
+          <TextLink to="/oefeningen">Alle oefeningen</TextLink>
+        </div>
+      </section>
     </div>
   )
 }

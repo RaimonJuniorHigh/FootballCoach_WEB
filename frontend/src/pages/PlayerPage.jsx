@@ -1,11 +1,11 @@
-import { Link, useParams } from 'react-router'
+import { useParams } from 'react-router'
 import Avatar from '../components/Avatar.jsx'
 import StatTile from '../components/StatTile.jsx'
 import { players } from '../data/mockData.js'
 import { positions } from '../constants/positions.js'
 import SelfBadge from '../components/SelfBadge.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
-import { ChevronRight } from 'lucide-react'
+import TextLink from '../components/TextLink.jsx'
 
 // A teammate's profile: public data only (no attendance or development points)
 export default function PlayerPage() {
@@ -40,14 +40,9 @@ export default function PlayerPage() {
             <span>{player.age} jaar</span>
           </p>
           {isSelf && (
-            <Link
-              to="/"
-              className="mt-1 inline-flex items-center gap-0.5 self-start rounded-sm text-sm font-semibold text-brand hover:underline
-                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
-            >
-              Bekijk je ontwikkeling
-              <ChevronRight size={16} aria-hidden="true" className="-mr-1" />
-            </Link>
+            <div className="mt-1">
+              <TextLink to="/">Bekijk je ontwikkeling</TextLink>
+            </div>
           )}
         </div>
       </section>
