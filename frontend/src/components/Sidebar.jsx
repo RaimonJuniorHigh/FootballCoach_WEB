@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router'
 import { CalendarDays, House, ListChecks, Users, X } from 'lucide-react'
-import { club } from '../data/mockData.js'
+import { useClub } from '../lib/api.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import Avatar from './Avatar.jsx'
 import ClubLogo from './ClubLogo.jsx'
@@ -15,6 +15,7 @@ export const navItems = [
 
 export default function Sidebar({ mobileOpen, onCloseMobile }) {
   const { user } = useAuth()
+  const club = useClub()
 
   return (
     <>

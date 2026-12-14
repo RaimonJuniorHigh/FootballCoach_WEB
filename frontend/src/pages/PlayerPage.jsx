@@ -1,16 +1,41 @@
+import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
 import Avatar from '../components/Avatar.jsx'
 import StatTile from '../components/StatTile.jsx'
-import { players } from '../data/mockData.js'
 import { positions } from '../constants/positions.js'
 import SelfBadge from '../components/SelfBadge.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { api } from '../lib/api.js'
 
 // A teammate's profile: public data only (no attendance or development points)
 export default function PlayerPage() {
   const { user } = useAuth()
   const { playerId } = useParams()
-  const player = players.find((p) => p.id === Number(playerId))
+  const [player, setPlayer] = useState(undefined)
+
+  useEffect(() => {
+    let active = true
+
+    api(`/players/${playerId}`)
+      .then((data) => {
+        if (active) setPlayer(data)
+      })
+      .catch((error) => {
+        if (active) setPlayer(error.status === 404 ? null : false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [playerId])
+
+  if (player === undefined) {
+    return <p className="text-muted">Laden…</p>
+  }
+
+  if (player === false) {
+    return <p className="text-muted">Het profiel kon niet geladen worden.</p>
+  }
 
   if (!player) {
     return <p className="text-muted">Deze speler bestaat niet.</p>

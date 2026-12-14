@@ -1,13 +1,39 @@
+import { useEffect, useState } from 'react'
 import SessionCard from '../components/SessionCard.jsx'
 import PastSessionsTable from '../components/PastSessionsTable.jsx'
-import { sessions } from '../data/mockData.js'
 import { todayISO } from '../lib/dates.js'
+import { api } from '../lib/api.js'
 
 // How many upcoming trainings to show as cards (2 trainings per week)
 const UPCOMING_LIMIT = 2
 
 export default function SessionsPage() {
   const today = todayISO()
+  const [sessions, setSessions] = useState(null)
+
+  useEffect(() => {
+    let active = true
+
+    api('/trainings')
+      .then((data) => {
+        if (active) setSessions(data)
+      })
+      .catch(() => {
+        if (active) setSessions(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  if (sessions === null) {
+    return <p className="text-muted">Laden…</p>
+  }
+
+  if (sessions === false) {
+    return <p className="text-muted">De trainingen konden niet geladen worden.</p>
+  }
 
   // The next UPCOMING_LIMIT slots from today onwards, planned or not
   const upcoming = sessions

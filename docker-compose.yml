@@ -10,6 +10,7 @@ services:
       POSTGRES_DB: footballcoach
     volumes:
       - footballcoach_pgdata:/var/lib/postgresql/data
+      - ./backend/db/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U footballcoach -d footballcoach"]
       interval: 5s

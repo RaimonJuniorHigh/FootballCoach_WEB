@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate, useLocation, useNavigate } from 'react-router'
 import { CircleAlert, CircleCheck } from 'lucide-react'
 import ClubLogo from '../components/ClubLogo.jsx'
-import { club } from '../data/mockData.js'
+import { useClub } from '../lib/api.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 import { isEmpty, isValidEmail } from '../lib/validation.js'
 
@@ -17,6 +17,7 @@ function validate(email, password) {
 
 export default function LoginPage() {
   const { user, login } = useAuth()
+  const club = useClub()
   const location = useLocation()
   const navigate = useNavigate()
   const [errors, setErrors] = useState({})
@@ -39,21 +40,20 @@ export default function LoginPage() {
   // Came here by logging out, and nothing has gone wrong since?
   const showLoggedOut = cameFromLogout && Object.keys(errors).length === 0
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     const form = new FormData(event.currentTarget)
     const email = form.get('email')
     const password = form.get('password')
 
-    // 1. Field checks first
     const fieldErrors = validate(email, password)
     if (Object.keys(fieldErrors).length > 0) {
       setErrors(fieldErrors)
       return
     }
 
-    // 2. Then the credentials. On success, the redirect above takes over.
-    if (!login(email, password)) {
+    const ok = await login(email, password)
+    if (!ok) {
       setErrors({ form: 'E-mail of wachtwoord is onjuist.' })
     }
   }
