@@ -36,7 +36,7 @@ export default function NextSessionCard({ session, categories = [] }) {
 
       {!isEmpty && (
         <Link
-          to="/trainingen"
+          to={`/trainingen/${session.id}`}
           className="btn btn-accent btn-lg mt-auto self-start focus-visible:outline-focus-on-brand"
         >
           Training bekijken

@@ -5,6 +5,8 @@ import Header from './Header.jsx'
 import Greeting from './Greeting.jsx'
 import TodayDateTime from './TodayDateTime.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+import { sessions } from '../data/mockData.js'
+import { formatLongDate } from '../lib/dates.js'
 
 // Pages that are not in the nav, with their header title
 const otherPages = [
@@ -18,6 +20,7 @@ export default function AppLayout() {
   const location = useLocation()
   const { user } = useAuth()
   const playerMatch = useMatch('/team/:playerId')
+  const sessionMatch = useMatch('/trainingen/:sessionId')
 
   // Which page are we on? Read it from the URL.
   const current = [...navItems, ...otherPages].find((page) => page.path === location.pathname) ?? {
@@ -32,9 +35,15 @@ export default function AppLayout() {
   if (active === 'today') title = <Greeting />
   if (active === 'squad') title = user.team
   if (playerMatch) title = 'Spelerprofiel'
+  if (sessionMatch) {
+    const session = sessions.find((s) => s.id === Number(sessionMatch.params.sessionId))
+    title = session ? `${formatLongDate(session.date)} · ${session.time}` : 'Training niet gevonden'
+  }
 
   // Detail pages get a link back to their parent page
-  const back = playerMatch ? { to: '/team', label: 'Team' } : null
+  let back = null
+  if (playerMatch) back = { to: '/team', label: 'Team' }
+  if (sessionMatch) back = { to: '/trainingen', label: 'Trainingssessies' }
 
   return (
     <div className="flex h-screen">

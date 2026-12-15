@@ -13,7 +13,7 @@ export default function TodayPage() {
   const { user } = useAuth()
   const player = players.find((p) => p.id === user.playerId)
   const [next] = getUpcoming(sessions, 1)
-  const nextCategories = next ? getCategories(next.drillIds, drills) : []
+  const nextCategories = next ? getCategories(next.blocks, drills) : []
   const points = player?.developmentPoints ?? []
 
   return (

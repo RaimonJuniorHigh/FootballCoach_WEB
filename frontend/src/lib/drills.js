@@ -10,8 +10,8 @@ export function getAssignedDrills(points, drills) {
   return ids.map((id) => getDrill(id, drills)).filter(Boolean)
 }
 
-// The categories of a training, from its exercises: in order, each only once
-export function getCategories(drillIds, drills) {
-  const focuses = drillIds.map((id) => getDrill(id, drills)?.focus).filter(Boolean)
+// The categories of a training, from its blocks: in order, each only once
+export function getCategories(blocks, drills) {
+  const focuses = blocks.map((block) => getDrill(block.drillId, drills)?.focus).filter(Boolean)
   return [...new Set(focuses)]
 }

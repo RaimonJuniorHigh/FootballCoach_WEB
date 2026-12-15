@@ -10,6 +10,7 @@ import TeamPage from './pages/TeamPage.jsx'
 import PlayerPage from './pages/PlayerPage.jsx'
 import TodayPage from './pages/TodayPage.jsx'
 import DrillsPage from './pages/DrillsPage.jsx'
+import SessionPage from './pages/SessionPage.jsx'
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/team" element={<TeamPage />} />
           <Route path="/team/:playerId" element={<PlayerPage />} />
           <Route path="/trainingen" element={<SessionsPage />} />
+          <Route path="/trainingen/:sessionId" element={<SessionPage />} />
           <Route path="/oefeningen" element={<DrillsPage />} />
 
           <Route path="/account" element={<AccountPage />} />

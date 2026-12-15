@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import DrillCard from '../components/DrillCard.jsx'
-import DrillsTable from '../components/DrillsTable.jsx'
 import SearchField from '../components/SearchField.jsx'
 import { drills, players } from '../data/mockData.js'
 import { focusLabels } from '../constants/focus.js'
@@ -16,9 +15,12 @@ export default function DrillsPage() {
   const player = players.find((p) => p.id === user.playerId)
   const assigned = getAssignedDrills(player?.developmentPoints ?? [], drills)
 
-  // Search on title and category, so "passen" also finds all passing exercises
+  // Search on title, explanation and category
   const visible = drills.filter(
-    (d) => matches(d.title, query) || matches(focusLabels[d.focus] ?? '', query),
+    (d) =>
+      matches(d.title, query) ||
+      matches(d.description, query) ||
+      matches(focusLabels[d.focus] ?? '', query),
   )
 
   const total = drills.length
@@ -54,7 +56,13 @@ export default function DrillsPage() {
         </p>
 
         {visible.length > 0 ? (
-          <DrillsTable drills={visible} />
+          <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+            {visible.map((drill) => (
+              <li key={drill.id}>
+                <DrillCard {...drill} />
+              </li>
+            ))}
+          </ul>
         ) : (
           <p className="text-muted">Geen oefeningen gevonden. Probeer een andere zoekterm.</p>
         )}
