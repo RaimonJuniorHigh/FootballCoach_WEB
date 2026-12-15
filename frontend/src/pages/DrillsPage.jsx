@@ -4,19 +4,19 @@ import DrillsTable from '../components/DrillsTable.jsx'
 import SearchField from '../components/SearchField.jsx'
 import { drills, players } from '../data/mockData.js'
 import { focusLabels } from '../constants/focus.js'
-import { getDrillsFor } from '../lib/drills.js'
+import { getAssignedDrills } from '../lib/drills.js'
 import { matches } from '../lib/search.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 
-// Oefeningen: suggestions for your own development points (cards), then the whole library (table). Read-only.
+// Oefeningen: your individual training (cards), then the whole library (table). Read-only.
 export default function DrillsPage() {
   const { user } = useAuth()
   const [query, setQuery] = useState('')
 
   const player = players.find((p) => p.id === user.playerId)
-  const recommended = getDrillsFor(player?.developmentPoints ?? [], drills)
+  const assigned = getAssignedDrills(player?.developmentPoints ?? [], drills)
 
-  // Search on title and focus, so "pressing" also finds the pressing exercises
+  // Search on title and category, so "passen" also finds all passing exercises
   const visible = drills.filter(
     (d) => matches(d.title, query) || matches(focusLabels[d.focus] ?? '', query),
   )
@@ -29,11 +29,11 @@ export default function DrillsPage() {
 
   return (
     <div className="flex flex-col gap-10">
-      {recommended.length > 0 && (
+      {assigned.length > 0 && (
         <section className="flex flex-col gap-4">
-          <h2 className="text-section-title">Aanbevolen voor jou</h2>
+          <h2 className="text-section-title">Jouw individuele training</h2>
           <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {recommended.map((drill) => (
+            {assigned.map((drill) => (
               <li key={drill.id}>
                 <DrillCard {...drill} />
               </li>

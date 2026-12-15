@@ -1,14 +1,18 @@
 import SessionCard from '../components/SessionCard.jsx'
 import PastSessionsTable from '../components/PastSessionsTable.jsx'
-import { sessions } from '../data/mockData.js'
+import { drills, sessions } from '../data/mockData.js'
+import { getCategories } from '../lib/drills.js'
 import { getUpcoming, getPast } from '../lib/sessions.js'
 
 // How many upcoming trainings to show as cards (2 trainings per week)
 const UPCOMING_LIMIT = 2
 
 export default function SessionsPage() {
-  const upcoming = getUpcoming(sessions, UPCOMING_LIMIT)
-  const past = getPast(sessions)
+  // Each training gets the categories of its exercises
+  const withCategories = (s) => ({ ...s, categories: getCategories(s.drillIds, drills) })
+
+  const upcoming = getUpcoming(sessions, UPCOMING_LIMIT).map(withCategories)
+  const past = getPast(sessions).map(withCategories)
 
   function openSession(id) {
     console.log('open', id)

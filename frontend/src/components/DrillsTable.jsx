@@ -1,4 +1,4 @@
-import { focusLabels } from '../constants/focus.js'
+import FocusTags from './FocusTags.jsx'
 
 // The exercise library as a table (read-only). Only what matters to a player:
 // name, focus and duration. Setup details (area, group size) are for the coach app.
@@ -18,7 +18,7 @@ export default function DrillsTable({ drills }) {
             <tr key={d.id}>
               <td className="px-card py-4 font-semibold">{d.title}</td>
               <td className="px-card py-4">
-                <span className="pill bg-line font-medium text-body">{focusLabels[d.focus]}</span>
+                <FocusTags focuses={[d.focus]} />
               </td>
               <td className="px-card py-4 text-right text-sm whitespace-nowrap text-muted">{d.duration} min</td>
             </tr>

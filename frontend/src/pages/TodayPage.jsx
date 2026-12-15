@@ -5,7 +5,7 @@ import DrillCard from '../components/DrillCard.jsx'
 import TextLink from '../components/TextLink.jsx'
 import { drills, players, sessions } from '../data/mockData.js'
 import { getUpcoming } from '../lib/sessions.js'
-import { getDrillFor } from '../lib/drills.js'
+import { getDrill, getCategories } from '../lib/drills.js'
 import { useAuth } from '../auth/AuthContext.jsx'
 
 // Vandaag: the player's own dashboard. Personal data, only visible to the player.
@@ -13,6 +13,7 @@ export default function TodayPage() {
   const { user } = useAuth()
   const player = players.find((p) => p.id === user.playerId)
   const [next] = getUpcoming(sessions, 1)
+  const nextCategories = next ? getCategories(next.drillIds, drills) : []
   const points = player?.developmentPoints ?? []
 
   return (
@@ -21,7 +22,7 @@ export default function TodayPage() {
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Hero: two thirds on large screens */}
         <div className="lg:col-span-2">
-          <NextSessionCard session={next} />
+          <NextSessionCard session={next} categories={nextCategories} />
         </div>
 
         {/* Own figures: a row of three on narrow screens, stacked beside the hero on large ones */}
@@ -48,7 +49,7 @@ export default function TodayPage() {
         {points.length > 0 ? (
           <ul className="flex flex-col gap-3">
             {points.map((point) => {
-              const drill = getDrillFor(point, drills)
+              const drill = getDrill(point.drillId, drills)
 
               return (
                 <li key={point.id} className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
