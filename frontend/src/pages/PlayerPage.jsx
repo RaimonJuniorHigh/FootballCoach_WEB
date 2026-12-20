@@ -5,6 +5,7 @@ import { players } from '../data/mockData.js'
 import { positions } from '../constants/positions.js'
 import SelfBadge from '../components/SelfBadge.jsx'
 import { useAuth } from '../auth/AuthContext.jsx'
+import TextLink from '../components/TextLink.jsx'
 
 // A teammate's profile: public data only (no attendance or development points)
 export default function PlayerPage() {
@@ -38,6 +39,11 @@ export default function PlayerPage() {
             <span aria-hidden="true">·</span>
             <span>{player.age} jaar</span>
           </p>
+          {isSelf && (
+            <div className="mt-1">
+              <TextLink to="/">Bekijk je ontwikkeling</TextLink>
+            </div>
+          )}
         </div>
       </section>
 

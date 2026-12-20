@@ -30,3 +30,18 @@ export function weeksSince(iso) {
   const days = Math.round((new Date(todayISO()) - new Date(iso)) / 86_400_000)
   return Math.floor(days / 7)
 }
+
+// '19:00' + 15 -> '19:15' (times as 'HH:MM', within one day)
+export function addMinutes(time, minutes) {
+  const [hours, mins] = time.split(':').map(Number)
+  const total = hours * 60 + mins + minutes
+  const hh = String(Math.floor(total / 60) % 24).padStart(2, '0')
+  const mm = String(total % 60).padStart(2, '0')
+  return `${hh}:${mm}`
+}
+
+// '2026-12-16' -> 'Woensdag 16 december' (for titles: capital letter first)
+export function formatLongDate(iso) {
+  const text = formatDate(iso, { weekday: 'long', day: 'numeric', month: 'long' })
+  return text.charAt(0).toUpperCase() + text.slice(1)
+}

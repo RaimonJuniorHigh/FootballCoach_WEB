@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react'
 import { formatDate } from '../lib/dates.js'
+import FocusTags from './FocusTags.jsx'
 
 // Table of past trainings. Rows are clickable; the title is also a button for keyboard users.
 export default function PastSessionsTable({ sessions, onOpen }) {
@@ -12,7 +13,6 @@ export default function PastSessionsTable({ sessions, onOpen }) {
             <th scope="col" className="px-card py-3 font-semibold">Training</th>
             <th scope="col" className="px-card py-3 font-semibold">Focus</th>
             <th scope="col" className="px-card py-3 font-semibold">Duur</th>
-            <th scope="col" className="px-card py-3 font-semibold">Spelers</th>
             <th scope="col" className="w-0 px-card py-3">
               <span className="sr-only">Openen</span>
             </th>
@@ -39,10 +39,9 @@ export default function PastSessionsTable({ sessions, onOpen }) {
                 </button>
               </td>
               <td className="px-card py-4">
-                <span className="pill bg-line font-medium text-body">{s.focus}</span>
+                <FocusTags focuses={s.categories} />
               </td>
               <td className="px-card py-4 text-sm whitespace-nowrap text-muted">{s.duration} min</td>
-              <td className="px-card py-4 text-sm text-muted">{s.players}</td>
               <td className="px-card py-4">
                 <ChevronRight size={18} aria-hidden="true" className="-mr-1.5 text-muted" />
               </td>

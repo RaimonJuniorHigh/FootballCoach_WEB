@@ -30,7 +30,7 @@ export default function PlayersTable({ players, currentPlayerId }) {
               <tr
                 key={p.id}
                 onClick={() => navigate(`/team/${p.id}`)}
-                className={`cursor-pointer transition-colors hover:bg-row-hover ${isSelf ? 'bg-row-self' : ''}`}
+                className="cursor-pointer transition-colors hover:bg-row-hover"
               >
                 <td className="px-card py-3 text-sm font-semibold text-muted tabular-nums">{p.number}</td>
                 <td className="px-card py-3">
